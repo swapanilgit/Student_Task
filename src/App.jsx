@@ -1,42 +1,52 @@
 import { useState } from 'react'
+import TaskInput from './components/TaskInput'
+import TaskList from './components/TaskList'
+import './App.css'
 
 function App() {
-  const [task, setTask] = useState([]);
-  const[title,setTitle] = useState("");
-  const[edit,setEdit] = useState(null);
+  const [tasks, setTasks] = useState([])
+  const [title, setTitle] = useState('')
+  const [editIndex, setEditIndex] = useState(null)
+
+  const handleAddOrUpdate = () => {
+    if (title.trim() === '') {
+      return
+    }
+
+    if (editIndex !== null) {
+      const updatedTasks = [...tasks]
+      updatedTasks[editIndex] = title
+      setTasks(updatedTasks)
+      setEditIndex(null)
+    } else {
+      setTasks([...tasks, title])
+    }
+
+    setTitle('')
+  }
+
+  const handleEdit = (index) => {
+    setEditIndex(index)
+    setTitle(tasks[index])
+  }
+
+  const handleDelete = (index) => {
+    const updatedTasks = tasks.filter((_, taskIndex) => taskIndex !== index)
+    setTasks(updatedTasks)
+  }
 
   return (
     <>
-      <h1>Student Task Manager</h1>
-      <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <button onClick={() => {
-        if (edit !== null) {
-          const updatedTasks = [...task];
-          updatedTasks[edit] = title;
-          setTask(updatedTasks);
-          setEdit(null);
-        } else {
-          setTask([...task, title]);
-        }
-        setTitle("");
-      }}>
-        {edit !== null ? "Update Task" : "Add Task"}
-      </button>
-      <ul>
-        {task.map((t, index) => (
-          <li key={index}>
-            {t}
-            <button onClick={() => {
-              setEdit(index);
-              setTitle(t);
-            }}>Edit</button>
-            <button onClick={() => {
-              const updatedTasks = task.filter((_, i) => i !== index);
-              setTask(updatedTasks);
-            }}>Delete</button>
-          </li>
-        ))}
-      </ul>
+      <h1>Student Task</h1>
+
+      <TaskInput
+        title={title}
+        setTitle={setTitle}
+        onSubmit={handleAddOrUpdate}
+        isEditing={editIndex !== null}
+      />
+
+      <TaskList tasks={tasks} onEdit={handleEdit} onDelete={handleDelete} />
     </>
   )
 }

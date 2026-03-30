@@ -1,9 +1,20 @@
-
-export default function TaskInput(){
+export default function TaskInput({
+    title,
+    setTitle,
+    onSubmit,
+    isEditing,
+}) {
     return (
-        <>
-            <input type="text" placeholder="Add new Task" name="" id="" />
-            <button>Add Task</button>
-        </>
+        <div className="task-input">
+            <input
+                type="text"
+                value={title}
+                placeholder="Enter task"
+                onChange={(event) => setTitle(event.target.value)}
+            />
+            <button onClick={onSubmit}>
+                {isEditing ? 'Update Task' : 'Add Task'}
+            </button>
+        </div>
     )
 }
