@@ -7,7 +7,7 @@ function App() {
 
   return (
     <>
-      <h1>Student Task</h1>
+      <h1>Student Task Manager</h1>
       <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
       <button onClick={() => {
         if (edit !== null) {
